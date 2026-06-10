@@ -1,0 +1,136 @@
+<!-- 排行榜页面 -->
+<view class="page-ranking">
+  <!-- 标签页 -->
+  <view class="tab-section">
+    <view 
+      class="tab-item {{activeTab === item.id ? 'active' : ''}}"
+      wx:for="{{tabs}}" 
+      wx:key="id"
+      bindtap="onTabChange"
+      data-id="{{item.id}}"
+    >
+      <text class="tab-text">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 前三名展示 -->
+  <view class="top-three-section" wx:if="{{topThree.length > 0}}">
+    <!-- 第二名 -->
+    <view class="top-item second" wx:if="{{topThree.length > 1}}" bindtap="onViewUser" data-index="1">
+      <view class="top-rank">
+        <text class="rank-icon">🥈</text>
+      </view>
+      <image 
+        class="top-avatar" 
+        src="{{topThree[1].avatarUrl || '/assets/images/default-avatar.png'}}" 
+        mode="aspectFill"
+      />
+      <text class="top-nickname">{{topThree[1].nickname}}</text>
+      <text class="top-score">{{topThree[1].score}}</text>
+      <text class="top-level">Lv.{{topThree[1].level}}</text>
+    </view>
+
+    <!-- 第一名 -->
+    <view class="top-item first" wx:if="{{topThree.length > 0}}" bindtap="onViewUser" data-index="0">
+      <view class="top-rank">
+        <text class="rank-icon">🥇</text>
+      </view>
+      <image 
+        class="top-avatar" 
+        src="{{topThree[0].avatarUrl || '/assets/images/default-avatar.png'}}" 
+        mode="aspectFill"
+      />
+      <text class="top-nickname">{{topThree[0].nickname}}</text>
+      <text class="top-score">{{topThree[0].score}}</text>
+      <text class="top-level">Lv.{{topThree[0].level}}</text>
+    </view>
+
+    <!-- 第三名 -->
+    <view class="top-item third" wx:if="{{topThree.length > 2}}" bindtap="onViewUser" data-index="2">
+      <view class="top-rank">
+        <text class="rank-icon">🥉</text>
+      </view>
+      <image 
+        class="top-avatar" 
+        src="{{topThree[2].avatarUrl || '/assets/images/default-avatar.png'}}" 
+        mode="aspectFill"
+      />
+      <text class="top-nickname">{{topThree[2].nickname}}</text>
+      <text class="top-score">{{topThree[2].score}}</text>
+      <text class="top-level">Lv.{{topThree[2].level}}</text>
+    </view>
+  </view>
+
+  <!-- 用户排名 -->
+  <view class="user-rank-section" wx:if="{{userRank > 0}}">
+    <view class="user-rank-card">
+      <text class="user-rank-label">我的排名</text>
+      <text class="user-rank-value">{{userRank}}</text>
+    </view>
+  </view>
+
+  <!-- 排行榜列表 -->
+  <view class="ranking-list-section">
+    <scroll-view 
+      class="ranking-scroll" 
+      scroll-y 
+      refresher-enabled
+      refresher-triggered="{{refreshing}}"
+      bindrefresherrefresh="onPullDownRefresh"
+    >
+      <!-- 加载状态 -->
+      <view class="loading-container" wx:if="{{loading}}">
+        <view class="loading-spinner"></view>
+        <text class="loading-text">加载中...</text>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{!loading && rankingList.length === 0}}">
+        <text class="empty-icon">📊</text>
+        <text class="empty-text">暂无排行榜数据</text>
+        <button class="btn btn-secondary" bindtap="onGenerateMockData">生成模拟数据</button>
+      </view>
+
+      <!-- 排行榜列表 -->
+      <view class="ranking-list" wx:if="{{!loading && rankingList.length > 0}}">
+        <view 
+          class="ranking-item {{index < 3 ? 'top-' + (index + 1) : ''}}"
+          wx:for="{{rankingList}}" 
+          wx:key="id"
+          bindtap="onViewUser"
+          data-index="{{index}}"
+        >
+          <!-- 排名 -->
+          <view class="rank-number">
+            <text class="rank-icon" wx:if="{{index === 0}}">🥇</text>
+            <text class="rank-icon" wx:elif="{{index === 1}}">🥈</text>
+            <text class="rank-icon" wx:elif="{{index === 2}}">🥉</text>
+            <text class="rank-text" wx:else>{{index + 1}}</text>
+          </view>
+
+          <!-- 用户信息 -->
+          <view class="user-info">
+            <image 
+              class="user-avatar" 
+              src="{{item.avatarUrl || '/assets/images/default-avatar.png'}}" 
+              mode="aspectFill"
+            />
+            <view class="user-details">
+              <text class="user-nickname">{{item.nickname}}</text>
+              <text class="user-level">Lv.{{item.level}}</text>
+            </view>
+          </view>
+
+          <!-- 分数 -->
+          <view class="score-info">
+            <text class="score-value">{{item.score}}</text>
+            <text class="score-label">分</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
+</view>

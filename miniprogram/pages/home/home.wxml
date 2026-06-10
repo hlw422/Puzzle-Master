@@ -1,0 +1,185 @@
+<!-- 首页 -->
+<view class="page-home">
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 主要内容 -->
+  <view class="main-content" wx:else>
+    <!-- 顶部用户信息 -->
+    <view class="header-section">
+      <view class="user-info">
+        <image 
+          class="user-avatar" 
+          src="{{userInfo.avatarUrl || '/assets/images/default-avatar.png'}}" 
+          mode="aspectFill"
+        />
+        <view class="user-details">
+          <text class="user-nickname">{{userInfo.nickName || '拼图玩家'}}</text>
+          <view class="user-level">
+            <text class="level-badge">Lv.{{levelInfo.level}}</text>
+            <text class="level-title">{{levelInfo.title}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 签到状态 -->
+      <view class="sign-in-status {{signInInfo.todaySigned ? 'signed' : ''}}" bindtap="onSignIn">
+        <text class="sign-icon">{{signInInfo.todaySigned ? '✅' : '📅'}}</text>
+        <text class="sign-text">{{signInInfo.todaySigned ? '已签到' : '签到'}}</text>
+      </view>
+    </view>
+
+    <!-- 统计卡片 -->
+    <view class="stats-section">
+      <view class="stats-grid">
+        <!-- 连续签到 -->
+        <view class="stat-card">
+          <text class="stat-icon">🔥</text>
+          <text class="stat-value">{{stats.consecutiveDays}}</text>
+          <text class="stat-label">连续签到</text>
+        </view>
+        
+        <!-- 金币数量 -->
+        <view class="stat-card">
+          <text class="stat-icon">💰</text>
+          <text class="stat-value">{{stats.coins}}</text>
+          <text class="stat-label">金币</text>
+        </view>
+        
+        <!-- 历史最高分 -->
+        <view class="stat-card">
+          <text class="stat-icon">🏆</text>
+          <text class="stat-value">{{stats.highScore}}</text>
+          <text class="stat-label">最高分</text>
+        </view>
+        
+        <!-- 完成拼图数量 -->
+        <view class="stat-card">
+          <text class="stat-icon">🧩</text>
+          <text class="stat-value">{{stats.totalCompleted}}</text>
+          <text class="stat-label">完成拼图</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 经验条 -->
+    <view class="exp-section">
+      <view class="exp-bar">
+        <view class="exp-fill" style="width: {{levelInfo.progress}}%;"></view>
+      </view>
+      <text class="exp-text">{{levelInfo.exp}}/{{levelInfo.expNeeded}} EXP</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-section">
+      <!-- 开始游戏 -->
+      <view class="action-btn primary" bindtap="onStartGame">
+        <text class="action-icon">🎮</text>
+        <text class="action-text">开始游戏</text>
+      </view>
+      
+      <!-- 其他操作 -->
+      <view class="action-grid">
+        <view class="action-btn secondary" bindtap="onOpenRanking">
+          <text class="action-icon">📊</text>
+          <text class="action-text">排行榜</text>
+        </view>
+        
+        <view class="action-btn secondary" bindtap="onOpenAchievement">
+          <text class="action-icon">🏅</text>
+          <text class="action-text">成就中心</text>
+        </view>
+        
+        <view class="action-btn secondary {{dailyChallenge.isCompleted ? 'completed' : ''}}" bindtap="onOpenDailyChallenge">
+          <text class="action-icon">📅</text>
+          <text class="action-text">每日挑战</text>
+          <view class="challenge-badge" wx:if="{{!dailyChallenge.isCompleted}}">
+            <text class="badge-text">NEW</text>
+          </view>
+        </view>
+        
+        <view class="action-btn secondary" bindtap="onOpenSettings">
+          <text class="action-icon">⚙</text>
+          <text class="action-text">设置</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 每日挑战卡片 -->
+    <view class="daily-challenge-section" wx:if="{{dailyChallenge}}">
+      <view class="section-header">
+        <text class="section-title">每日挑战</text>
+        <text class="section-subtitle">{{dailyChallenge.date}}</text>
+      </view>
+      
+      <view class="challenge-card" bindtap="onOpenDailyChallenge">
+        <view class="challenge-info">
+          <text class="challenge-difficulty">{{dailyChallenge.difficulty}}</text>
+          <text class="challenge-category">{{dailyChallenge.category}}</text>
+        </view>
+        
+        <view class="challenge-reward">
+          <text class="reward-icon">🎁</text>
+          <text class="reward-text">+{{dailyChallenge.reward.coins}}金币 +{{dailyChallenge.reward.exp}}经验</text>
+        </view>
+        
+        <view class="challenge-status {{dailyChallenge.isCompleted ? 'completed' : ''}}">
+          <text class="status-text">{{dailyChallenge.isCompleted ? '已完成' : '去挑战'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 最近作品 -->
+    <view class="recent-works-section" wx:if="{{recentWorks.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">最近作品</text>
+        <text class="section-subtitle">查看全部</text>
+      </view>
+      
+      <scroll-view class="works-scroll" scroll-x enable-flex>
+        <view class="works-list">
+          <view 
+            class="work-item" 
+            wx:for="{{recentWorks}}" 
+            wx:key="timestamp"
+            bindtap="onViewWork"
+            data-index="{{index}}"
+          >
+            <image 
+              class="work-image" 
+              src="{{item.image}}" 
+              mode="aspectFill"
+              lazy-load
+            />
+            <view class="work-info">
+              <text class="work-score">{{item.score}}分</text>
+              <text class="work-time">{{item.time}}秒</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 底部安全区域 -->
+    <view class="safe-area-bottom"></view>
+  </view>
+
+  <!-- 签到弹窗 -->
+  <view class="modal-mask" wx:if="{{showSignInModal}}" bindtap="onCloseSignInModal">
+    <view class="modal-content" catchtap>
+      <view class="modal-title">每日签到</view>
+      <view class="modal-body">
+        <text class="sign-in-icon">📅</text>
+        <text class="sign-in-text">连续签到 {{signInInfo.consecutiveDays}} 天</text>
+        <text class="sign-in-reward">签到可获得 {{signInInfo.consecutiveDays * 10 + 10}} 金币</text>
+      </view>
+      <view class="modal-footer">
+        <button class="btn btn-ghost" bindtap="onCloseSignInModal">稍后再说</button>
+        <button class="btn btn-primary" bindtap="onSignIn">立即签到</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "puzzle-board": "/components/PuzzleBoard/PuzzleBoard",
+    "score-panel": "/components/ScorePanel/ScorePanel",
+    "game-toolbar": "/components/GameToolbar/GameToolbar"
+  },
+  "navigationBarTitleText": "拼图游戏",
+  "navigationBarBackgroundColor": "#4F8CFF",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F5F7FB"
+}

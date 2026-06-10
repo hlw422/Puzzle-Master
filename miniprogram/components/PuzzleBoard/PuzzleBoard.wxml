@@ -1,0 +1,48 @@
+<!-- PuzzleBoard 拼图面板组件 -->
+<view class="puzzle-board" style="width: {{boardSize}}rpx; height: {{boardSize}}rpx;">
+  <!-- 拼图块列表 -->
+  <view 
+    wx:for="{{pieces}}" 
+    wx:key="id"
+    class="puzzle-piece {{selectedIndex === index ? 'selected' : ''}} {{dragState.dragIndex === index ? 'dragging' : ''}} {{item.currentIndex === item.correctIndex ? 'correct' : ''}}"
+    style="{{pieceStyles[index]}}"
+    data-index="{{index}}"
+    bindtap="onPieceTap"
+    bindtouchstart="onDragStart"
+    bindtouchmove="onDragMove"
+    bindtouchend="onDragEnd"
+  >
+    <!-- 拼图块图片 -->
+    <image 
+      class="piece-image"
+      src="{{item.imagePart}}"
+      mode="aspectFill"
+    />
+    
+    <!-- 正确位置指示器 -->
+    <view class="correct-indicator" wx:if="{{item.currentIndex === item.correctIndex && !isComplete}}">
+      <text class="icon-check">✓</text>
+    </view>
+  </view>
+  
+  <!-- 空状态提示 -->
+  <view class="empty-tip" wx:if="{{pieces.length === 0}}">
+    <text class="empty-text">加载中...</text>
+  </view>
+  
+  <!-- 完成遮罩 -->
+  <view class="completion-overlay" wx:if="{{isComplete}}">
+    <view class="completion-content">
+      <text class="completion-icon">🎉</text>
+      <text class="completion-text">拼图完成！</text>
+    </view>
+  </view>
+  
+  <!-- 暂停遮罩 -->
+  <view class="pause-overlay" wx:if="{{isPaused && !isComplete}}">
+    <view class="pause-content">
+      <text class="pause-icon">⏸</text>
+      <text class="pause-text">游戏暂停</text>
+    </view>
+  </view>
+</view>

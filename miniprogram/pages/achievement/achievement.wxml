@@ -1,0 +1,83 @@
+<!-- 成就中心页面 -->
+<view class="page-achievement">
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 主要内容 -->
+  <view class="main-content" wx:else>
+    <!-- 统计信息 -->
+    <view class="stats-section">
+      <view class="stats-card">
+        <view class="stats-header">
+          <text class="stats-title">成就进度</text>
+          <text class="stats-progress">{{stats.progress}}%</text>
+        </view>
+        
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{stats.progress}}%;"></view>
+        </view>
+        
+        <view class="stats-detail">
+          <text class="stats-text">已解锁 {{stats.unlocked}} / {{stats.total}} 个成就</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 成就列表 -->
+    <view class="achievement-list">
+      <view class="section-header">
+        <text class="section-title">所有成就</text>
+      </view>
+
+      <view class="achievement-grid">
+        <view 
+          class="achievement-item {{item.unlocked ? 'unlocked' : 'locked'}}"
+          wx:for="{{achievements}}" 
+          wx:key="id"
+          bindtap="onViewAchievement"
+          data-index="{{index}}"
+          bindlongpress="onShareAchievement"
+        >
+          <!-- 成就图标 -->
+          <view class="achievement-icon">
+            <text class="icon-text">{{item.icon}}</text>
+            <view class="lock-overlay" wx:if="{{!item.unlocked}}">
+              <text class="lock-icon">🔒</text>
+            </view>
+          </view>
+          
+          <!-- 成就信息 -->
+          <view class="achievement-info">
+            <text class="achievement-title">{{item.title}}</text>
+            <text class="achievement-desc">{{item.description}}</text>
+          </view>
+          
+          <!-- 奖励信息 -->
+          <view class="achievement-reward">
+            <text class="reward-icon">💰</text>
+            <text class="reward-text">{{item.reward}}</text>
+          </view>
+          
+          <!-- 解锁状态 -->
+          <view class="achievement-status">
+            <text class="status-text">{{item.unlocked ? '已解锁' : '未解锁'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提示信息 -->
+    <view class="tip-section">
+      <view class="tip-card">
+        <text class="tip-icon">💡</text>
+        <text class="tip-text">完成拼图、获得高分、连续签到都可以解锁成就哦！</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
+</view>

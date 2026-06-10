@@ -1,0 +1,50 @@
+<!-- GameToolbar 游戏工具栏组件 -->
+<view class="game-toolbar {{compact ? 'compact' : ''}}">
+  <!-- 撤销按钮 -->
+  <view 
+    class="toolbar-btn {{!canUndo || isComplete ? 'disabled' : ''}}"
+    bindtap="onUndo"
+  >
+    <view class="btn-icon">↩</view>
+    <text class="btn-text">撤销</text>
+  </view>
+  
+  <!-- 提示按钮 -->
+  <view 
+    class="toolbar-btn {{hintCount <= 0 || isComplete ? 'disabled' : ''}}"
+    bindtap="onHint"
+  >
+    <view class="btn-icon">💡</view>
+    <text class="btn-text">提示</text>
+    <view class="hint-count" wx:if="{{hintCount > 0}}">
+      <text class="count-text">{{hintCount}}</text>
+    </view>
+  </view>
+  
+  <!-- 暂停/继续按钮 -->
+  <view 
+    class="toolbar-btn {{isComplete ? 'disabled' : ''}}"
+    bindtap="onPause"
+  >
+    <view class="btn-icon">{{isPaused ? '▶' : '⏸'}}</view>
+    <text class="btn-text">{{isPaused ? '继续' : '暂停'}}</text>
+  </view>
+  
+  <!-- 重置按钮 -->
+  <view 
+    class="toolbar-btn"
+    bindtap="onReset"
+  >
+    <view class="btn-icon">🔄</view>
+    <text class="btn-text">重置</text>
+  </view>
+  
+  <!-- 设置按钮 -->
+  <view 
+    class="toolbar-btn"
+    bindtap="onSettings"
+  >
+    <view class="btn-icon">⚙</view>
+    <text class="btn-text">设置</text>
+  </view>
+</view>

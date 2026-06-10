@@ -1,0 +1,22 @@
+<!-- PuzzlePiece 拼图块组件 -->
+<view 
+  class="puzzle-piece {{selected ? 'selected' : ''}} {{dragging ? 'dragging' : ''}} {{correct ? 'correct' : ''}} {{hinted ? 'hinted' : ''}}"
+  style="{{getPieceStyle()}}"
+  bindtap="onTap"
+  bindtouchstart="onTouchStart"
+  bindtouchmove="onTouchMove"
+  bindtouchend="onTouchEnd"
+>
+  <!-- 拼图块图片 -->
+  <image 
+    class="piece-image"
+    src="{{piece.imagePart}}"
+    mode="aspectFill"
+    lazy-load
+  />
+  
+  <!-- 正确位置指示器 -->
+  <view class="correct-indicator" wx:if="{{correct && !dragging}}">
+    <text class="icon-check">✓</text>
+  </view>
+</view>

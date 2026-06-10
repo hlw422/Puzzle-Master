@@ -1,0 +1,9 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "拼图大师",
+  "navigationBarBackgroundColor": "#4F8CFF",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F5F7FB",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "light"
+}

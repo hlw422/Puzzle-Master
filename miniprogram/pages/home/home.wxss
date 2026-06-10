@@ -1,0 +1,470 @@
+/* 首页样式 */
+
+.page-home {
+  min-height: 100vh;
+  background: var(--color-background);
+  padding-bottom: 120rpx;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.loading-text {
+  color: var(--color-text-tertiary);
+  font-size: 28rpx;
+  margin-top: 24rpx;
+}
+
+.main-content {
+  padding: 0 32rpx;
+}
+
+/* 顶部用户信息 */
+.header-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40rpx 0 32rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid var(--color-white);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.user-nickname {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.user-level {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.level-badge {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: var(--color-white);
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.level-title {
+  font-size: 24rpx;
+  color: var(--color-text-tertiary);
+}
+
+.sign-in-status {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: var(--color-white);
+  padding: 16rpx 24rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.sign-in-status.signed {
+  background: rgba(52, 199, 89, 0.1);
+}
+
+.sign-icon {
+  font-size: 32rpx;
+}
+
+.sign-text {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+/* 统计卡片 */
+.stats-section {
+  margin-bottom: 32rpx;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24rpx;
+}
+
+.stat-card {
+  background: var(--color-white);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.stat-card:active {
+  transform: scale(0.98);
+}
+
+.stat-icon {
+  font-size: 48rpx;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: var(--color-text-tertiary);
+}
+
+/* 经验条 */
+.exp-section {
+  margin-bottom: 32rpx;
+}
+
+.exp-bar {
+  height: 16rpx;
+  background: var(--color-border);
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-bottom: 12rpx;
+}
+
+.exp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+  border-radius: 8rpx;
+  transition: width 0.5s ease;
+}
+
+.exp-text {
+  font-size: 24rpx;
+  color: var(--color-text-tertiary);
+  text-align: center;
+}
+
+/* 操作按钮 */
+.action-section {
+  margin-bottom: 32rpx;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  padding: 32rpx;
+  border-radius: 24rpx;
+  transition: all 0.3s ease;
+}
+
+.action-btn:active {
+  transform: scale(0.98);
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: var(--color-white);
+  box-shadow: 0 8rpx 24rpx rgba(79, 140, 255, 0.3);
+  margin-bottom: 24rpx;
+}
+
+.action-btn.secondary {
+  background: var(--color-white);
+  color: var(--color-text-primary);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+.action-btn.secondary.completed {
+  background: rgba(52, 199, 89, 0.1);
+}
+
+.action-icon {
+  font-size: 48rpx;
+}
+
+.action-text {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24rpx;
+}
+
+.challenge-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  background: var(--color-danger);
+  color: var(--color-white);
+  font-size: 20rpx;
+  font-weight: 600;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.badge-text {
+  font-size: 20rpx;
+}
+
+/* 每日挑战卡片 */
+.daily-challenge-section {
+  margin-bottom: 32rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.section-subtitle {
+  font-size: 28rpx;
+  color: var(--color-text-tertiary);
+}
+
+.challenge-card {
+  background: var(--color-white);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.challenge-info {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.challenge-difficulty {
+  background: rgba(79, 140, 255, 0.1);
+  color: var(--color-primary);
+  font-size: 24rpx;
+  font-weight: 500;
+  padding: 8rpx 16rpx;
+  border-radius: 16rpx;
+}
+
+.challenge-category {
+  background: rgba(52, 199, 89, 0.1);
+  color: var(--color-success);
+  font-size: 24rpx;
+  font-weight: 500;
+  padding: 8rpx 16rpx;
+  border-radius: 16rpx;
+}
+
+.challenge-reward {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-bottom: 24rpx;
+}
+
+.reward-icon {
+  font-size: 32rpx;
+}
+
+.reward-text {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+.challenge-status {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: var(--color-white);
+  text-align: center;
+  padding: 16rpx;
+  border-radius: 16rpx;
+}
+
+.challenge-status.completed {
+  background: rgba(52, 199, 89, 0.1);
+  color: var(--color-success);
+}
+
+.status-text {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+/* 最近作品 */
+.recent-works-section {
+  margin-bottom: 32rpx;
+}
+
+.works-scroll {
+  white-space: nowrap;
+}
+
+.works-list {
+  display: inline-flex;
+  gap: 24rpx;
+  padding: 8rpx 0;
+}
+
+.work-item {
+  display: inline-flex;
+  flex-direction: column;
+  width: 200rpx;
+  background: var(--color-white);
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.work-item:active {
+  transform: scale(0.98);
+}
+
+.work-image {
+  width: 200rpx;
+  height: 200rpx;
+}
+
+.work-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx;
+}
+
+.work-score {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.work-time {
+  font-size: 22rpx;
+  color: var(--color-text-tertiary);
+}
+
+/* 弹窗样式 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: var(--color-white);
+  border-radius: 32rpx;
+  padding: 48rpx;
+  width: 80%;
+  max-width: 600rpx;
+  animation: scaleIn 0.3s ease;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 32rpx;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 48rpx;
+}
+
+.sign-in-icon {
+  font-size: 120rpx;
+}
+
+.sign-in-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.sign-in-reward {
+  font-size: 28rpx;
+  color: var(--color-text-tertiary);
+}
+
+.modal-footer {
+  display: flex;
+  gap: 24rpx;
+}
+
+.modal-footer .btn {
+  flex: 1;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 安全区域 */
+.safe-area-bottom {
+  height: 120rpx;
+}

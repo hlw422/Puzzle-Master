@@ -1,0 +1,242 @@
+/* 成就中心页面样式 */
+
+.page-achievement {
+  min-height: 100vh;
+  background: var(--color-background);
+  padding-bottom: 120rpx;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.loading-text {
+  color: var(--color-text-tertiary);
+  font-size: 28rpx;
+  margin-top: 24rpx;
+}
+
+.main-content {
+  padding: 32rpx;
+}
+
+/* 统计信息 */
+.stats-section {
+  margin-bottom: 48rpx;
+}
+
+.stats-card {
+  background: var(--color-white);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.stats-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.stats-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.stats-progress {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.progress-bar {
+  height: 16rpx;
+  background: var(--color-border);
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+  border-radius: 8rpx;
+  transition: width 0.5s ease;
+}
+
+.stats-detail {
+  text-align: center;
+}
+
+.stats-text {
+  font-size: 28rpx;
+  color: var(--color-text-tertiary);
+}
+
+/* 成就列表 */
+.achievement-list {
+  margin-bottom: 48rpx;
+}
+
+.section-header {
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24rpx;
+}
+
+.achievement-item {
+  background: var(--color-white);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.achievement-item:active {
+  transform: scale(0.98);
+}
+
+.achievement-item.unlocked {
+  border: 4rpx solid var(--color-success);
+}
+
+.achievement-item.locked {
+  opacity: 0.7;
+}
+
+.achievement-icon {
+  position: relative;
+  width: 120rpx;
+  height: 120rpx;
+  margin: 0 auto 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-text {
+  font-size: 80rpx;
+}
+
+.lock-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.lock-icon {
+  font-size: 40rpx;
+}
+
+.achievement-info {
+  text-align: center;
+  margin-bottom: 16rpx;
+}
+
+.achievement-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.achievement-desc {
+  font-size: 24rpx;
+  color: var(--color-text-tertiary);
+  display: block;
+}
+
+.achievement-reward {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.reward-icon {
+  font-size: 24rpx;
+}
+
+.reward-text {
+  font-size: 24rpx;
+  color: var(--color-warning);
+  font-weight: 500;
+}
+
+.achievement-status {
+  text-align: center;
+}
+
+.status-text {
+  font-size: 24rpx;
+  font-weight: 500;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.achievement-item.unlocked .status-text {
+  background: rgba(52, 199, 89, 0.1);
+  color: var(--color-success);
+}
+
+.achievement-item.locked .status-text {
+  background: rgba(142, 142, 160, 0.1);
+  color: var(--color-text-tertiary);
+}
+
+/* 提示信息 */
+.tip-section {
+  margin-top: 48rpx;
+}
+
+.tip-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  background: rgba(79, 140, 255, 0.1);
+  padding: 32rpx;
+  border-radius: 24rpx;
+}
+
+.tip-icon {
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.tip-text {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* 安全区域 */
+.safe-area-bottom {
+  height: 120rpx;
+}

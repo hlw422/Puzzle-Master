@@ -1,0 +1,139 @@
+/* ScorePanel 分数面板组件样式 */
+
+.score-panel {
+  background: var(--color-white);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+  margin-bottom: 24rpx;
+}
+
+.score-panel.compact {
+  padding: 16rpx 24rpx;
+  border-radius: 16rpx;
+}
+
+.difficulty-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 24rpx;
+  border-radius: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.compact .difficulty-badge {
+  margin-bottom: 0;
+  padding: 4rpx 16rpx;
+}
+
+.difficulty-text {
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.main-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-bottom: 24rpx;
+}
+
+.compact .main-info {
+  margin-bottom: 0;
+}
+
+.score-section {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+}
+
+.score-value {
+  font-size: 72rpx;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1;
+}
+
+.compact .score-value {
+  font-size: 48rpx;
+}
+
+.score-label {
+  font-size: 28rpx;
+  color: var(--color-text-tertiary);
+  font-weight: 500;
+}
+
+.time-section {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.time-icon {
+  font-size: 32rpx;
+}
+
+.time-value {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.compact .time-value {
+  font-size: 28rpx;
+}
+
+.steps-section {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.steps-icon {
+  font-size: 32rpx;
+}
+
+.steps-value {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.compact .steps-value {
+  font-size: 28rpx;
+}
+
+.steps-label {
+  font-size: 28rpx;
+  color: var(--color-text-tertiary);
+  font-weight: 500;
+}
+
+.detail-info {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 24rpx;
+  border-top: 2rpx solid var(--color-border);
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.detail-label {
+  font-size: 24rpx;
+  color: var(--color-text-tertiary);
+}
+
+.detail-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}

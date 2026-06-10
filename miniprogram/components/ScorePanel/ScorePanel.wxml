@@ -1,0 +1,45 @@
+<!-- ScorePanel 分数面板组件 -->
+<view class="score-panel {{compact ? 'compact' : ''}}">
+  <!-- 难度标签 -->
+  <view class="difficulty-badge" style="background: {{difficultyColor}}20; color: {{difficultyColor}};">
+    <text class="difficulty-text">{{difficultyLabel}}</text>
+  </view>
+  
+  <!-- 主要信息 -->
+  <view class="main-info">
+    <!-- 分数 -->
+    <view class="score-section">
+      <text class="score-value">{{score}}</text>
+      <text class="score-label">分</text>
+    </view>
+    
+    <!-- 时间 -->
+    <view class="time-section">
+      <text class="time-icon">⏱</text>
+      <text class="time-value">{{formattedTime}}</text>
+    </view>
+    
+    <!-- 步数 -->
+    <view class="steps-section">
+      <text class="steps-icon">👣</text>
+      <text class="steps-value">{{steps}}</text>
+      <text class="steps-label">步</text>
+    </view>
+  </view>
+  
+  <!-- 详细信息 -->
+  <view class="detail-info" wx:if="{{showDetail && !compact}}">
+    <view class="detail-item">
+      <text class="detail-label">难度</text>
+      <text class="detail-value" style="color: {{difficultyColor}};">{{difficultyLabel}}</text>
+    </view>
+    <view class="detail-item">
+      <text class="detail-label">时间</text>
+      <text class="detail-value">{{formattedTime}}</text>
+    </view>
+    <view class="detail-item">
+      <text class="detail-label">步数</text>
+      <text class="detail-value">{{steps}}</text>
+    </view>
+  </view>
+</view>

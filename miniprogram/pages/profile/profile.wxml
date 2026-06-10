@@ -1,0 +1,176 @@
+<!-- 个人中心页面 -->
+<view class="page-profile">
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 主要内容 -->
+  <view class="main-content" wx:else>
+    <!-- 用户信息卡片 -->
+    <view class="user-card">
+      <view class="user-header">
+        <image 
+          class="user-avatar" 
+          src="{{userInfo.avatarUrl || '/assets/images/default-avatar.png'}}" 
+          mode="aspectFill"
+        />
+        <view class="user-details">
+          <text class="user-nickname">{{userInfo.nickName || '拼图玩家'}}</text>
+          <view class="user-level">
+            <text class="level-badge">Lv.{{levelInfo.level}}</text>
+            <text class="level-title">{{levelInfo.title}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 经验条 -->
+      <view class="exp-section">
+        <view class="exp-bar">
+          <view class="exp-fill" style="width: {{levelInfo.progress}}%;"></view>
+        </view>
+        <text class="exp-text">{{levelInfo.exp}}/{{levelInfo.expNeeded}} EXP</text>
+      </view>
+    </view>
+
+    <!-- 统计数据 -->
+    <view class="stats-section">
+      <view class="section-header">
+        <text class="section-title">统计数据</text>
+      </view>
+      
+      <view class="stats-grid">
+        <view class="stat-item">
+          <text class="stat-icon">🧩</text>
+          <text class="stat-value">{{stats.totalCompleted}}</text>
+          <text class="stat-label">完成次数</text>
+        </view>
+        
+        <view class="stat-item">
+          <text class="stat-icon">⏱</text>
+          <text class="stat-value">{{stats.averageTime}}</text>
+          <text class="stat-label">平均耗时(秒)</text>
+        </view>
+        
+        <view class="stat-item">
+          <text class="stat-icon">🏆</text>
+          <text class="stat-value">{{stats.highScore}}</text>
+          <text class="stat-label">最高纪录</text>
+        </view>
+        
+        <view class="stat-item">
+          <text class="stat-icon">👣</text>
+          <text class="stat-value">{{stats.totalSteps}}</text>
+          <text class="stat-label">总步数</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 金币信息 -->
+    <view class="coins-section">
+      <view class="coins-card">
+        <view class="coins-info">
+          <text class="coins-icon">💰</text>
+          <text class="coins-label">金币</text>
+        </view>
+        <text class="coins-value">{{stats.totalCoins}}</text>
+      </view>
+    </view>
+
+    <!-- 设置选项 -->
+    <view class="settings-section">
+      <view class="section-header">
+        <text class="section-title">设置</text>
+      </view>
+      
+      <view class="settings-list">
+        <!-- 声音设置 -->
+        <view class="setting-item" bindtap="onToggleSound">
+          <view class="setting-info">
+            <text class="setting-icon">🔊</text>
+            <text class="setting-label">声音</text>
+          </view>
+          <view class="setting-switch {{settings.sound ? 'active' : ''}}">
+            <view class="switch-handle"></view>
+          </view>
+        </view>
+        
+        <!-- 震动设置 -->
+        <view class="setting-item" bindtap="onToggleVibration">
+          <view class="setting-info">
+            <text class="setting-icon">📳</text>
+            <text class="setting-label">震动</text>
+          </view>
+          <view class="setting-switch {{settings.vibration ? 'active' : ''}}">
+            <view class="switch-handle"></view>
+          </view>
+        </view>
+        
+        <!-- 默认难度 -->
+        <view class="setting-item" bindtap="onSelectDifficulty">
+          <view class="setting-info">
+            <text class="setting-icon">🎯</text>
+            <text class="setting-label">默认难度</text>
+          </view>
+          <view class="setting-value">
+            <text class="value-text">{{settings.difficulty}}</text>
+            <text class="value-arrow">></text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 历史记录 -->
+    <view class="history-section">
+      <view class="section-header">
+        <text class="section-title">历史记录</text>
+        <text class="section-action" bindtap="onClearHistory">清除</text>
+      </view>
+      
+      <view class="history-list" wx:if="{{history.length > 0}}">
+        <view 
+          class="history-item"
+          wx:for="{{history}}" 
+          wx:key="timestamp"
+          bindtap="onViewHistory"
+          data-index="{{index}}"
+        >
+          <view class="history-info">
+            <text class="history-difficulty">{{item.difficulty}}</text>
+            <text class="history-date">{{item.timestamp}}</text>
+          </view>
+          
+          <view class="history-stats">
+            <text class="history-score">{{item.score}}分</text>
+            <text class="history-time">{{item.time}}秒</text>
+            <text class="history-steps">{{item.steps}}步</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="empty-state" wx:else>
+        <text class="empty-icon">📋</text>
+        <text class="empty-text">暂无历史记录</text>
+      </view>
+    </view>
+
+    <!-- 其他操作 -->
+    <view class="other-section">
+      <view class="other-list">
+        <view class="other-item" bindtap="onClearAllData">
+          <text class="other-icon">🗑</text>
+          <text class="other-label">清除所有数据</text>
+        </view>
+        
+        <view class="other-item" bindtap="onAbout">
+          <text class="other-icon">ℹ</text>
+          <text class="other-label">关于</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
+</view>

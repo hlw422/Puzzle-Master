@@ -1,0 +1,90 @@
+/* GameToolbar 游戏工具栏组件样式 */
+
+.game-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: var(--color-white);
+  border-radius: 24rpx;
+  padding: 24rpx 16rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+  margin-top: 24rpx;
+}
+
+.game-toolbar.compact {
+  padding: 16rpx 8rpx;
+  border-radius: 16rpx;
+}
+
+.toolbar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx;
+  border-radius: 16rpx;
+  transition: all 0.2s ease;
+  position: relative;
+  min-width: 100rpx;
+}
+
+.toolbar-btn:active {
+  transform: scale(0.95);
+  background: var(--color-background);
+}
+
+.toolbar-btn.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.compact .toolbar-btn {
+  padding: 8rpx;
+  min-width: 80rpx;
+}
+
+.btn-icon {
+  font-size: 48rpx;
+  line-height: 1;
+}
+
+.compact .btn-icon {
+  font-size: 36rpx;
+}
+
+.btn-text {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.compact .btn-text {
+  font-size: 20rpx;
+}
+
+.hint-count {
+  position: absolute;
+  top: 4rpx;
+  right: 4rpx;
+  background: var(--color-warning);
+  color: var(--color-white);
+  font-size: 20rpx;
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compact .hint-count {
+  top: 0;
+  right: 0;
+  width: 24rpx;
+  height: 24rpx;
+  font-size: 16rpx;
+}
+
+.count-text {
+  font-weight: 600;
+}
